@@ -61,6 +61,7 @@
     .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px var(--accent)}
     .tabs{display:flex;gap:10px;flex-wrap:wrap}
     .tab{padding:8px 12px;border-radius:12px;color:var(--text);border:1px solid transparent;cursor:pointer}
+    button.tab{background:transparent;font:inherit}
     .tab[aria-current="page"], .tab:hover{background:var(--card);border-color:color-mix(in srgb, var(--accent) 40%, transparent)}
     .actions{display:flex;gap:10px;align-items:center}
     .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--accent);color:white;border:0;cursor:pointer;font-weight:600}
@@ -72,6 +73,7 @@
     }
     .card{background:transparent;border:0;border-top:1px solid color-mix(in srgb, var(--text) 12%, transparent);border-radius:0;padding:40px 0}
     .hero .card{border-top:0;padding-top:0}
+    main.single > section.card{border-top:0}
     .card h3{margin:.2rem 0 0.6rem 0}
     .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);border-radius:999px;font-size:12px;color:var(--muted)}
     .hero{padding:38px 0 18px 0}
@@ -81,7 +83,7 @@
     .search input{width:100%;padding:12px 40px 12px 14px;border-radius:12px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);color:var(--text)}
     .search svg{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
     .list{display:grid;gap:0}
-    #projectList,#postList{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:clamp(24px,4vw,72px)}
+    #projectList,#postList{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));column-gap:clamp(24px,4vw,72px)}
     .item{display:block;padding:16px 0;border:0;border-bottom:1px solid color-mix(in srgb, var(--text) 12%, transparent);background:transparent;border-radius:0}
     .item h4{margin:.2rem 0}
     .muted{color:var(--muted)}
@@ -227,6 +229,7 @@
     function updateRoute(){
       const hash = location.hash || '#home';
       const isPost = hash.startsWith('#post/');
+      document.querySelector('main').classList.toggle('single', hash !== '#home');
       tabs.forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === (isPost ? '#blog' : hash) ? 'page' : 'false'))
       document.querySelectorAll('main > section').forEach(sec => sec.style.display = isPost ? (sec.id==='post' ? '' : 'none') : sec.id==='post' ? 'none' : ("#"+sec.id)===hash || hash==="#home" && sec.id!="about" ? '' : (sec.id==='about' && hash==="#about" ? '' : 'none'))
       if(hash.startsWith('#post/')) renderPost(hash.split('/')[1])
