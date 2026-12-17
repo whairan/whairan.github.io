@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wali Hairan | Builder</title>
-  <meta name="description" content="Portfolio and notes of Wali Hairan. Static site that feels dynamic. Built for GitHub Pages." />
-  <meta name="theme-color" content="#0f172a" />
+  <title>Wali Hairan — Software Engineer</title>
+  <meta name="description" content="Wali Hairan, software engineer. Python, data engineering, ML ops, CI/CD." />
+  <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1220;/* dark slate */
-      --surface: #0f172a;
-      --muted: #94a3b8;
-      --text: #e2e8f0;
+      --bg: #000000;
+      --surface: #000000;
+      --muted: #a3a3a3;
+      --text: #f5f5f5;
       --accent: #60a5fa;
-      --card: #111827;
+      --card: #0e0e0e;
       --ring: rgba(96,165,250,.5);
     }
     [data-theme="light"]{
@@ -28,17 +28,20 @@
       --card: #f1f5f9;
       --ring: rgba(37,99,235,.3);
     }
-    html,body{height:100%}
+    html{height:100%}
     body{
       margin:0;
+      min-height:100vh;min-height:100dvh;
+      display:flex;flex-direction:column;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      background: radial-gradient(1200px 800px at 80% -10%, rgba(96,165,250,.07), transparent), var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
+    [data-theme="light"] body{background: radial-gradient(1200px 800px at 80% -10%, rgba(96,165,250,.07), transparent), var(--bg)}
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline}
-    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .container{margin:0;padding:24px clamp(20px,4vw,80px)}
     .nav{
       position:sticky;top:0;backdrop-filter:saturate(1.2) blur(10px);
       background: color-mix(in srgb, var(--bg) 70%, transparent);
@@ -54,9 +57,13 @@
     .actions{display:flex;gap:10px;align-items:center}
     .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--accent);color:white;border:0;cursor:pointer;font-weight:600}
     .ghost{background:transparent;color:var(--text);border:1px solid color-mix(in srgb, var(--text) 14%, transparent)}
-    .grid{display:grid;gap:16px}
-    @media(min-width:900px){.grid{grid-template-columns:2fr 1fr}}
-    .card{background:var(--surface);border:1px solid color-mix(in srgb, var(--text) 12%, transparent);border-radius:16px;padding:18px}
+    .grid{display:grid;gap:clamp(24px,4vw,72px)}
+    @media(min-width:900px){
+      .grid{grid-template-columns:2fr 1fr}
+      .hero aside.card{border-left:1px solid color-mix(in srgb, var(--text) 12%, transparent);padding-left:clamp(24px,3vw,48px)}
+    }
+    .card{background:transparent;border:0;border-top:1px solid color-mix(in srgb, var(--text) 12%, transparent);border-radius:0;padding:40px 0}
+    .hero .card{border-top:0;padding-top:0}
     .card h3{margin:.2rem 0 0.6rem 0}
     .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);border-radius:999px;font-size:12px;color:var(--muted)}
     .hero{padding:38px 0 18px 0}
@@ -65,11 +72,23 @@
     .search{position:relative}
     .search input{width:100%;padding:12px 40px 12px 14px;border-radius:12px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);color:var(--text)}
     .search svg{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
-    .list{display:grid;gap:12px}
-    .item{padding:14px;border:1px solid color-mix(in srgb, var(--text) 12%, transparent);background:var(--card);border-radius:14px}
+    .list{display:grid;gap:0}
+    #projectList,#postList{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:clamp(24px,4vw,72px)}
+    .item{display:block;padding:16px 0;border:0;border-bottom:1px solid color-mix(in srgb, var(--text) 12%, transparent);background:transparent;border-radius:0}
     .item h4{margin:.2rem 0}
     .muted{color:var(--muted)}
-    .footer{margin:40px 0 80px 0;color:var(--muted);font-size:14px}
+    main.container{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+    .footer{margin-top:auto;padding-top:40px;color:var(--muted);font-size:14px}
+    .post h1{font-size:clamp(28px,3vw,44px);line-height:1.15;margin:.4rem 0 1.2rem}
+    .post p{margin:0 0 1rem}
+    .card.post{border-top:0}
+    .contact{display:grid;gap:12px;margin-top:16px}
+    .contact-row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    @media(max-width:600px){.contact-row{grid-template-columns:1fr}}
+    .contact input,.contact textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);border-radius:0;background:transparent;color:var(--text)}
+    .contact textarea{resize:vertical}
+    .contact .hp{position:absolute;left:-9999px}
+    .contact-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
     .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:12px; background:var(--card); padding:2px 6px; border-radius:6px; border:1px solid color-mix(in srgb, var(--text) 14%, transparent)}
     .ring:focus{outline: none; box-shadow: 0 0 0 4px var(--ring)}
   </style>
@@ -106,19 +125,13 @@
     <section class="hero" id="home">
       <div class="grid">
         <div class="card">
-          <span class="pill">Static site that feels dynamic</span>
           <h1>Engineer and Builder</h1>
           <p>
-            I design systems that turn days into minutes and ideas into results. This site is a single file on GitHub Pages with client logic that makes it feel lively.
+            I design systems that turn days into minutes and ideas into results.
           </p>
-          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn" href="#projects">See projects</a>
-            <a class="btn ghost" href="#blog">Read notes</a>
-          </div>
         </div>
         <aside class="card">
           <h3>Latest from GitHub</h3>
-          <p class="muted">Auto pulled client side. No backend needed.</p>
           <div id="repos" class="list" role="list"></div>
         </aside>
       </div>
@@ -143,6 +156,10 @@
       <div id="postList" class="list" style="margin-top:10px"></div>
     </section>
 
+    <section class="card post" id="post" aria-live="polite">
+      <article id="postView"></article>
+    </section>
+
     <section class="card" id="about" aria-labelledby="aboutHeading">
       <h3 id="aboutHeading">About</h3>
       <p>
@@ -151,21 +168,22 @@
       <p>
         Contact: <a href="mailto:waliodysseus@gmail.com">waliodysseus@gmail.com</a>
       </p>
-      <form id="contact" action="https://formspree.io/f/your-id" method="POST" onsubmit="return confirm('Send message via Formspree')" style="margin-top:10px">
-        <div style="display:grid;gap:8px;grid-template-columns:1fr 1fr">
-          <input class="ring" type="text" name="name" placeholder="Name" required style="padding:10px;border-radius:10px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);color:var(--text)">
-          <input class="ring" type="email" name="email" placeholder="Email" required style="padding:10px;border-radius:10px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);color:var(--text)">
+      <form id="contact" class="contact" action="https://formspree.io/f/xnpvbjgl" method="POST">
+        <div class="contact-row">
+          <input class="ring" type="text" name="name" placeholder="Name" autocomplete="name" aria-label="Name" required>
+          <input class="ring" type="email" name="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
         </div>
-        <textarea class="ring" name="message" placeholder="Message" required rows="4" style="margin-top:8px;padding:10px;width:100%;border-radius:12px;border:1px solid color-mix(in srgb, var(--text) 14%, transparent);background:var(--surface);color:var(--text)"></textarea>
-        <button class="btn" type="submit">Send</button>
-        <span class="muted" style="font-size:12px">Replace the Formspree endpoint with yours or switch to a mailto link.</span>
+        <textarea class="ring" name="message" placeholder="Message" rows="5" aria-label="Message" required></textarea>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact-actions">
+          <button class="btn" type="submit">Send</button>
+          <span id="contactStatus" class="muted" role="status"></span>
+        </div>
       </form>
     </section>
 
     <footer class="footer">
       <div>© <span id="year"></span> Wali Hairan</div>
-      <div>Built with plain HTML, CSS, and JS. Hosted on GitHub Pages.</div>
-      <div>Tip: press <span class="kbd">/</span> to focus search</div>
     </footer>
   </main>
 
@@ -200,8 +218,9 @@
     const tabs = document.querySelectorAll('.tabs .tab');
     function updateRoute(){
       const hash = location.hash || '#home';
-      tabs.forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === hash ? 'page' : 'false'))
-      document.querySelectorAll('main > section').forEach(sec => sec.style.display = ("#"+sec.id)===hash || hash==="#home" && sec.id!="about" ? '' : (sec.id==='about' && hash==="#about" ? '' : 'none'))
+      const isPost = hash.startsWith('#post/');
+      tabs.forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === (isPost ? '#blog' : hash) ? 'page' : 'false'))
+      document.querySelectorAll('main > section').forEach(sec => sec.style.display = isPost ? (sec.id==='post' ? '' : 'none') : sec.id==='post' ? 'none' : ("#"+sec.id)===hash || hash==="#home" && sec.id!="about" ? '' : (sec.id==='about' && hash==="#about" ? '' : 'none'))
       if(hash.startsWith('#post/')) renderPost(hash.split('/')[1])
       if(hash === '#home') window.scrollTo({top:0,behavior:'smooth'})
     }
@@ -239,17 +258,16 @@
       })
     }
     function renderPost(slug){
-      const p = SITE.posts.find(x=>x.slug===slug); if(!p) return;
-      const results = document.getElementById('results'); results.innerHTML='';
-      const quick = document.getElementById('quickActions'); quick.scrollIntoView({behavior:'smooth'});
-      results.appendChild(el(`
-        <article class="item">
-          <div class="muted" style="font-size:12px">${fmtDate(p.date)}</div>
-          <h4>${p.title}</h4>
-          <p>${p.body}</p>
-          <a class="pill" href="#blog">Back to notes</a>
-        </article>
-      `))
+      const view = document.getElementById('postView');
+      const p = SITE.posts.find(x=>x.slug===slug);
+      window.scrollTo({top:0});
+      if(!p){view.innerHTML = `<p class="muted">Note not found.</p><a href="#blog">← All notes</a>`; return}
+      view.innerHTML = `
+        <div class="muted" style="font-size:12px">${fmtDate(p.date)}</div>
+        <h1>${p.title}</h1>
+        ${p.body.split(/\n\s*\n/).map(para=>`<p>${para}</p>`).join('')}
+        <div style="display:flex;gap:6px;margin:1.5rem 0">${p.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
+        <a href="#blog">← All notes</a>`
     }
 
     // Search
@@ -276,24 +294,41 @@
     async function loadRepos(user){
       const root = document.getElementById('repos'); root.innerHTML='<div class="muted">Loading…</div>'
       try{
-        const r = await fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=6`);
+        const r = await fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=100`);
         if(!r.ok) throw new Error('rate limited');
         const data = await r.json();
         root.innerHTML='';
-        data.slice(0,6).forEach(repo=>{
+        data.filter(repo=>!repo.fork).forEach(repo=>{
           root.appendChild(el(`
             <a class="item" href="${repo.html_url}" target="_blank" rel="noreferrer">
               <div class="muted" style="font-size:12px">Updated ${new Date(repo.updated_at).toLocaleDateString()}</div>
               <h4>${repo.name}</h4>
-              <div class="muted">${repo.description||'No description'}</div>
+              ${repo.description ? `<div class="muted">${repo.description}</div>` : ''}
             </a>
           `))
         })
       }catch(e){
         root.innerHTML = '';
-        root.appendChild(el(`<div class="item">Unable to pull repos. You can set them manually inside the config.</div>`))
+        root.appendChild(el(`<a href="https://github.com/${user}?tab=repositories" target="_blank" rel="noreferrer">View repositories on GitHub →</a>`))
       }
     }
+
+    // Contact
+    const contact = document.getElementById('contact');
+    const contactStatus = document.getElementById('contactStatus');
+    contact.addEventListener('submit', async e=>{
+      e.preventDefault();
+      const btn = contact.querySelector('button'); btn.disabled = true;
+      contactStatus.textContent = 'Sending…';
+      try{
+        const r = await fetch(contact.action, {method:'POST', body:new FormData(contact), headers:{Accept:'application/json'}});
+        if(!r.ok) throw new Error(r.status);
+        contact.reset();
+        contactStatus.textContent = "Thanks, I'll get back to you.";
+      }catch{
+        contactStatus.innerHTML = 'Couldn\'t send. Please <a href="mailto:waliodysseus@gmail.com">email me</a> instead.';
+      }finally{ btn.disabled = false }
+    });
 
     // Init
     renderProjects(SITE.projects);
